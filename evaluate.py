@@ -1,6 +1,5 @@
 """Evaluate both settings on the same questions and evidence groups."""
-import sys
-from rag import pages, retrieve, answer
+from rag import pages, retrieve
 
 # Each inner set contains interchangeable pages for one required fact.
 CASES = [
@@ -29,12 +28,10 @@ CASES = [
 
 def evaluate(method):
     hits = complete = covered = answerable = absent = correct_refusals = 0
-    print(f"\n{method}")
+    both_documents = False
     for number, (question, groups) in enumerate(CASES, 1):
         passages, cited = retrieve(question, method)
         ids = list(passages)
-        print(f"Q{number}", *ids)
-        print(answer(question, passages, cited))
         sources = set(cited)
         if len(set(ids)) != 5 or not sources.issubset(ids):
             raise ValueError(f"Invalid passages or citations for Q{number}")
@@ -49,15 +46,21 @@ def evaluate(method):
             absent += 1
             correct_refusals += cited == []
         if number == 5:
-            print("Both documents retrieved", {"D01", "D03"} <= {k.split(".")[0] for k in ids})
-    print(f"Hit@5 {hits}/{answerable} ({hits / answerable:.1%})")
-    print(f"Complete evidence {complete}/{answerable}")
-    print(f"Citations covering all groups {covered}/{answerable}")
-    print(f"Correct abstentions {correct_refusals}/{absent}")
+            both_documents = {"D01", "D03"} <= {k.split(".")[0] for k in ids}
+
+    return {
+        "Hit@5": f"{hits}/{answerable} ({hits / answerable:.1%})",
+        "Complete evidence": f"{complete}/{answerable}",
+        "Citations covering all groups": f"{covered}/{answerable}",
+        "Correct abstentions": f"{correct_refusals}/{absent}",
+        "Q5 both documents retrieved": "Yes" if both_documents else "No",
+    }
 
 
 if __name__ == "__main__":
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf8")
-    for method in ("BM25", "Lead"):
-        evaluate(method)
+    baseline = evaluate("BM25")
+    lead = evaluate("Lead")
+    print(f"{'Metric':<32}{'BM25':>14}{'Lead':>14}")
+    print("-" * 60)
+    for metric in baseline:
+        print(f"{metric:<32}{baseline[metric]:>14}{lead[metric]:>14}")
