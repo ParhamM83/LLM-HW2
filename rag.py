@@ -63,7 +63,7 @@ def excerpts(key):
         for i in range(len(sentences)):
             for end in range(i + 1, min(i + 2, len(sentences)) + 1):
                 text = " ".join(sentences[i:end])
-                if 15 <= len(text) <= 850:
+                if 15 <= len(text) <= 450:
                     yield text
 
 
@@ -142,28 +142,55 @@ def expand(key, text, hits, query):
         yield key, text
 
 
-def answer(question, hits):
+def short_match(key, query):
+    """Show relevant context even when no excerpt meets the answer threshold."""
+    def score(text):
+        shared = query.intersection(tokens(text))
+        return sum(idf[t] for t in sorted(shared) if t in idf), -len(text)
+
+    words = pages[key]["text"].split()
+    windows = (" ".join(words[i:i + 40]) for i in range(0, len(words), 20))
+    window = max(windows, key=score)
+    sentence = max(excerpts(key), key=score, default="")
+    if score(sentence)[0] >= score(window)[0] > 0:
+        return sentence
+    return window
+
+
+def retrieve(question, method="Lead"):
+    """Select one passage per ranked page and mark those used in the answer."""
+    hits = rank(question, method)
     persian = bool(re.search("[آ-ی]", question))
     multiple = bool(re.search(r"\bboth (documents|sources|files)\b|هر دو (سند|منبع)", question, re.I))
     query, detail = query_terms(question, persian, multiple)
-    refusal = ([], "شواهد کافی در دست نیست." if persian else
-               "Insufficient evidence in the retrieved pages.")
-    if not query or len(query - df.keys()) > max(1, len(query) // 4):
-        return refusal
+    best = {}
+    if query and len(query - df.keys()) <= max(1, len(query) // 4):
+        for score, key, text in candidates(question, hits, query, detail, persian):
+            if key not in best or score > best[key][0]:
+                best[key] = (score, text)
 
+    passages = {k: best[k][1] if k in best else short_match(k, query) for k in hits}
     selected = {}
-    choices = candidates(question, hits, query, detail, persian)
-    for _, key, text in sorted(choices, key=lambda row: -row[0]):
-        selected.setdefault(pages[key]["file"], (key, text))
+    for key in sorted(best, key=lambda k: -best[k][0]):
+        selected.setdefault(pages[key]["file"], key)
         if len(selected) == (2 if multiple else 1):
             break
     else:
-        return refusal
+        return passages, []
 
-    result = []
-    for key, text in selected.values():
-        result.extend(expand(key, text, hits, query))
-    return [k for k, _ in result], "\n".join(f"{t} {cite(k)}" for k, t in result)
+    cited = []
+    for key in selected.values():
+        for source, text in expand(key, passages[key], hits, query):
+            passages[source] = text
+            cited.append(source)
+    return passages, cited
+
+
+def answer(question, passages, cited):
+    if not cited:
+        return ("شواهد کافی در دست نیست." if re.search("[آ-ی]", question)
+                else "Insufficient evidence in the retrieved passages.")
+    return "\n".join(f"{passages[k]} {cite(k)}" for k in cited)
 
 
 if __name__ == "__main__":
@@ -172,8 +199,10 @@ if __name__ == "__main__":
     cli.add_argument("question")
     cli.add_argument("--method", choices=["BM25", "Lead"], default="Lead")
     args = cli.parse_args()
-    hits = rank(args.question, args.method)
-    _, reply = answer(args.question, hits)
-    print(reply)
-    for n, key in enumerate(hits, 1):
-        print(f"\n#{n}", cite(key), pages[key]["method"], pages[key]["text"])
+    passages, cited = retrieve(args.question, args.method)
+    print("Answer")
+    print(answer(args.question, passages, cited))
+    print("\nTop 5 passages")
+    for n, (key, text) in enumerate(passages.items(), 1):
+        print(f"\n{n}. {cite(key)}")
+        print(text)

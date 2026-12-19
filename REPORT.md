@@ -6,7 +6,7 @@
 
 All 13 PDFs contributed pages. Of 93 physical pages, 17 had usable embedded text and 76 went through Persian Tesseract OCR. I indexed 53 OCR pages and all 17 native pages. The 23 excluded pages in D05 are even-numbered backs. Pages 2, 4, 6 and 8 contain footer material only. Even pages 10–46 are blank apart from scan marks. The [page collection](CORPUS.md) records each original passage, its extraction method and any exclusion reason. Pages with fewer than 30 characters after trimming leading and trailing whitespace went to OCR. The index also excludes passages with fewer than 20 letters after extraction.
 
-Each passage is one physical page so tables and numbered clauses stay together. Search uses Unicode normalization, Arabic/Persian letter folding, ASCII digit conversion, removal of diacritics and zero-width joiners, and stopword filtering. The reader considers one or two consecutive sentences within a paragraph on each retrieved page. It favors short excerpts that cover the question’s key terms early and come from a relevant page. It downweights terms repeated across the retrieved pages. The minimum weighted overlap is 30%, rising to 75% for requests using “exact”. Questions explicitly requesting both documents require excerpts from two files.
+Retrieval has two stages. First, rank physical pages. Then select one short passage from each of the top five, keeping their order. Search uses Unicode normalization, Arabic/Persian letter folding, ASCII digit conversion, removal of diacritics and zero-width joiners, and stopword filtering. The reader considers one or two consecutive sentences of up to 450 characters in total within a paragraph. When none qualifies, a sentence or a window of up to 40 words provides context only. Reviewed OCR sections can be longer. It favors short excerpts that cover the question’s key terms early and come from a relevant page. It downweights terms repeated across the retrieved pages. The minimum weighted overlap is 30%, rising to 75% for requests using “exact”. Questions explicitly requesting both documents require excerpts from two files.
 
 For noisy OCR, an excerpt with at least 80% of its distinct words in a reviewed section can expand to that section and a related reviewed section on an adjacent retrieved page. The two reviewed transcriptions cover articles 3 and 4 of D07. Page ranking always uses the original extraction.
 
@@ -28,7 +28,7 @@ For noisy OCR, an excerpt with at least 80% of its distinct words in a reviewed 
 | D11 | بخشنامه لزوم اخذ مجوز.pdf | 1 / 1 | OCR |
 | D12 | نسخه 9 دستورالعمل.pdf | 3 / 3 | native |
 
-## Ranked pages, best first
+## Passage sources, best first
 
 | Q | BM25 | Lead |
 |---|---|---|
@@ -43,7 +43,7 @@ For noisy OCR, an excerpt with at least 80% of its distinct words in a reviewed 
 | 9 | D03.7 · D03.5 · D03.1 · D01.1 · D03.8 | D03.5 · D03.7 · D03.1 · D01.1 · D03.3 |
 | 10 | D03.7 · D03.1 · D03.8 · D01.4 · D03.2 | D03.7 · D03.1 · D03.3 · D03.4 · D03.5 |
 
-Hit@5 counts an answerable question when any supporting page appears. Complete coverage requires every evidence group, including both pages for Q4 and both explicit sources for Q5. Q6 and Q10 are excluded from both denominators. The answer review checks factual accuracy against the references below and verifies that the cited text supports each claim. Abstentions are scored separately.
+Hit@5 uses reference page IDs. A hit means at least one supporting page appears among the five passage sources. The manual review checks the actual excerpts. Complete coverage requires every evidence group, including both pages for Q4 and both explicit sources for Q5. Q6 and Q10 are excluded from both denominators. The answer review checks factual accuracy against the references below and verifies that the cited text supports each claim. Abstentions are scored separately.
 
 | Check | BM25 | Lead |
 |---|---:|---:|

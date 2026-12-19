@@ -14,13 +14,13 @@ python rag.py --method BM25 "آیین‌نامه توزیع درآمد شهری�
 python evaluate.py
 ```
 
-[rag.py](rag.py) prints a cited answer or an abstention, followed by the five original pages. Pass any question in quotes. The default Lead setting rewards matches in the first 40 filtered words of a page. Use `--method BM25` for the baseline.
+[rag.py](rag.py) prints a cited answer or an abstention, followed by five short passages with filenames and physical page numbers. Pass any question in quotes. The default Lead setting rewards matches in the first 40 filtered words of a page. Use `--method BM25` for the baseline.
 
 ## How it works
 
 1. [corpus.py](corpus.py) reads page text, physical page numbers, filenames and reviewed OCR sections.
 2. [rag.py](rag.py) normalizes Persian and English text and ranks pages using BM25. Rare terms carry more weight. Repeated matches have diminishing returns, and page length affects the score.
-3. The reader scores one or two consecutive sentences within a paragraph. It favors coverage of the requested detail, early matches and concise excerpts. It can include related reviewed sections from adjacent retrieved pages. Asking for “both documents” requires two distinct files.
+3. The reader selects one passage per ranked page. It scores one or two consecutive sentences within a paragraph. If no excerpt qualifies as an answer, it still shows a nearby sentence or a window of up to 40 words for context. It favors coverage of the requested detail, early matches and concise excerpts. It can include related reviewed sections from adjacent retrieved pages. Asking for “both documents” requires two distinct files.
 4. [evaluate.py](evaluate.py) compares both settings on ten questions. Reference pages are used only for evaluation. See [REPORT.md](REPORT.md) for rankings and manual checks.
 
 Word overlap can miss paraphrases or return a related sentence that leaves the question unanswered. Inspect the printed pages when checking a new answer.
