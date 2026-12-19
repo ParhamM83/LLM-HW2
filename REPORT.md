@@ -39,7 +39,7 @@ Each passage is one physical page so tables and numbered clauses stay together. 
 | 7 | D07.1 · D07.2 · D09.4 · D09.3 · D05.13 | D07.1 · D07.2 · D09.4 · D05.13 · D05.9 |
 | 8 | D01.4 · D01.5 · D01.6 · D03.8 · D01.1 | D01.4 · D01.1 · D01.6 · D03.7 · D01.5 |
 | 9 | D03.7 · D03.5 · D03.1 · D01.1 · D03.8 | D03.5 · D03.7 · D03.1 · D01.1 · D03.3 |
-| 10 | D03.7 · D03.1 · D03.8 · D01.4 · D03.2 | D03.7 · D03.1 · D03.3 · D03.5 · D01.1 |
+| 10 | D03.7 · D03.1 · D03.8 · D01.4 · D03.2 | D03.7 · D03.1 · D03.3 · D03.4 · D03.5 |
 
 Hit@5 counts an answerable question when any supporting page appears. Complete coverage requires every evidence group, including both pages for Q4 and both explicit sources for Q5. Q6 and Q10 are excluded from both denominators. The answer review checks factual accuracy against the references below and verifies that the cited text supports each claim. Abstentions are scored separately.
 
@@ -63,7 +63,9 @@ The Forum was scheduled for **2–6 November 2026 in Bengaluru, India**. [Concep
 
 ### Q2 · What are the age and nationality or residency requirements for the 9th BRICS Young Innovators Prize?
 
-Candidates had to be **under 40 on 31 December 2026** and affiliated with a BRICS country through nationality by birth or naturalization, or through a permanent residency visa. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 3] [9th BRICS YIP_Terms and Conditions.pdf, p. 2]
+Candidates had to be **under 40 by 31 December 2026** and affiliated with a BRICS country through nationality by birth or naturalization, or through a permanent residency visa. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 3]
+
+**Reference check.** The same requirements appear in the Prize terms, which BM25 retrieved at rank 2 and Lead missed in its top five. [9th BRICS YIP_Terms and Conditions.pdf, p. 2]
 
 ### Q3 · آیین‌نامه توزیع درآمد شهریه دانشجویان بین‌الملل هر چند وقت یکبار بازنگری می‌شود؟
 
@@ -95,9 +97,9 @@ First place receives **USD 25,000**, second **USD 15,000**, and third **USD 10,0
 
 The Forum was to comprise **three** parallel thematic sessions. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 5]
 
-### Q10 · What was the Wi-Fi password for delegates at the 11th BRICS Young Scientist Forum?
+### Q10 · Which hotel was selected for delegate accommodation at the 11th BRICS Young Scientist Forum?
 
-**Insufficient evidence.** No delegate Wi-Fi password was found in the archive. The logistics page is relevant context only. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 7]
+**Insufficient evidence.** The concept note says accommodation details will be shared separately in an Administrative/Logistics Circular. No hotel is named in the archive. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 7]
 
 ## Error analysis
 

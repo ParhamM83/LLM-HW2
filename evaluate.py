@@ -22,7 +22,7 @@ CASES = [
      [{'D01.4'}]),
     ("How many parallel thematic sessions will the 11th BRICS Young Scientist Forum comprise?",
      [{'D03.5'}]),
-    ("What was the Wi-Fi password for delegates at the 11th BRICS Young Scientist Forum?",
+    ("Which hotel was selected for delegate accommodation at the 11th BRICS Young Scientist Forum?",
      []),
 ]
 
