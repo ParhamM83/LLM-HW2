@@ -12,62 +12,62 @@ For noisy OCR, an excerpt with at least 80% of its distinct words in a reviewed 
 
 **BM25** uses k1 = 1.5 and b = 0.75. **Lead** adds the sum of IDF weights for distinct query terms in the first 40 filtered tokens. Everything else stays fixed. Each ID below combines a document code with a one-based physical page, so D03.7 means page 7 of the concept note.
 
-| ID | PDF | Indexed / total | Method |
-|---|---|---:|---|
-| D00 | 1_30177000482.pdf | 5 / 5 | OCR |
-| D01 | 9th BRICS YIP_Terms and Conditions.pdf | 6 / 6 | native |
-| D02 | Appendix 2.pdf | 1 / 1 | OCR |
-| D03 | Concept Note-11th BYSF and 9th BYIP.pdf | 8 / 8 | native |
-| D04 | File Number 2-6.pdf | 8 / 8 | OCR |
-| D05 | آیین نامه 1405.pdf | 23 / 46 | OCR |
-| D06 | آیین نامه برنامه ریزی دوره مشترک.pdf | 4 / 4 | OCR |
-| D07 | آیین نامه تاسیس شعب در خارج.pdf | 3 / 3 | OCR |
-| D08 | آیین نامه تاسیس پردیس.pdf | 2 / 2 | OCR |
-| D09 | آیین-نامه دوره_های مشترک.pdf | 5 / 5 | OCR |
-| D10 | بخشنامه رشته_ها در پردیس.pdf | 1 / 1 | OCR |
-| D11 | بخشنامه لزوم اخذ مجوز.pdf | 1 / 1 | OCR |
-| D12 | نسخه 9 دستورالعمل.pdf | 3 / 3 | native |
+| ID  | PDF                                     | Indexed / total | Method |
+| --- | --------------------------------------- | --------------: | ------ |
+| D00 | 1_30177000482.pdf                       |           5 / 5 | OCR    |
+| D01 | 9th BRICS YIP_Terms and Conditions.pdf  |           6 / 6 | native |
+| D02 | Appendix 2.pdf                          |           1 / 1 | OCR    |
+| D03 | Concept Note-11th BYSF and 9th BYIP.pdf |           8 / 8 | native |
+| D04 | File Number 2-6.pdf                     |           8 / 8 | OCR    |
+| D05 | آیین نامه 1405.pdf                      |         23 / 46 | OCR    |
+| D06 | آیین نامه برنامه ریزی دوره مشترک.pdf    |           4 / 4 | OCR    |
+| D07 | آیین نامه تاسیس شعب در خارج.pdf         |           3 / 3 | OCR    |
+| D08 | آیین نامه تاسیس پردیس.pdf               |           2 / 2 | OCR    |
+| D09 | آیین-نامه دوره_های مشترک.pdf            |           5 / 5 | OCR    |
+| D10 | بخشنامه رشته_ها در پردیس.pdf            |           1 / 1 | OCR    |
+| D11 | بخشنامه لزوم اخذ مجوز.pdf               |           1 / 1 | OCR    |
+| D12 | نسخه 9 دستورالعمل.pdf                   |           3 / 3 | native |
 
 ## Passage sources, best first
 
-| Q | BM25 | Lead |
-|---|---|---|
-| 1 | D03.1 · D03.7 · D03.8 · D01.4 · D03.2 | D03.1 · D03.7 · D03.3 · D03.5 · D01.1 |
-| 2 | D03.3 · D01.2 · D03.2 · D01.1 · D03.8 | D03.3 · D01.1 · D03.7 · D03.1 · D03.2 |
-| 3 | D12.1 · D12.3 · D12.2 · D09.3 · D02.1 | D12.1 · D12.2 · D12.3 · D02.1 · D09.3 |
-| 4 | D07.1 · D07.2 · D09.4 · D09.1 · D11.1 | D07.1 · D07.2 · D09.4 · D09.1 · D05.13 |
-| 5 | D03.7 · D03.1 · D03.8 · D03.4 · D01.4 | D03.1 · D03.7 · D01.1 · D03.8 · D03.4 |
-| 6 | D01.4 · D03.4 · D03.3 · D01.3 · D03.7 | D03.4 · D03.3 · D01.4 · D01.1 · D03.7 |
-| 7 | D07.1 · D07.2 · D09.4 · D09.3 · D05.13 | D07.1 · D07.2 · D09.4 · D05.13 · D05.9 |
-| 8 | D01.4 · D01.5 · D01.6 · D03.8 · D01.1 | D01.4 · D01.1 · D01.6 · D03.7 · D01.5 |
-| 9 | D03.7 · D03.5 · D03.1 · D01.1 · D03.8 | D03.5 · D03.7 · D03.1 · D01.1 · D03.3 |
-| 10 | D03.7 · D03.1 · D03.8 · D01.4 · D03.2 | D03.7 · D03.1 · D03.3 · D03.4 · D03.5 |
+| Q   | BM25                                   | Lead                                   |
+| --- | -------------------------------------- | -------------------------------------- |
+| 1   | D03.1 · D03.7 · D03.8 · D01.4 · D03.2  | D03.1 · D03.7 · D03.3 · D03.5 · D01.1  |
+| 2   | D03.3 · D01.2 · D03.2 · D01.1 · D03.8  | D03.3 · D01.1 · D03.7 · D03.1 · D03.2  |
+| 3   | D12.1 · D12.3 · D12.2 · D09.3 · D02.1  | D12.1 · D12.2 · D12.3 · D02.1 · D09.3  |
+| 4   | D07.1 · D07.2 · D09.4 · D09.1 · D11.1  | D07.1 · D07.2 · D09.4 · D09.1 · D05.13 |
+| 5   | D03.7 · D03.1 · D03.8 · D03.4 · D01.4  | D03.1 · D03.7 · D01.1 · D03.8 · D03.4  |
+| 6   | D01.4 · D03.4 · D03.3 · D01.3 · D03.7  | D03.4 · D03.3 · D01.4 · D01.1 · D03.7  |
+| 7   | D07.1 · D07.2 · D09.4 · D09.3 · D05.13 | D07.1 · D07.2 · D09.4 · D05.13 · D05.9 |
+| 8   | D01.4 · D01.5 · D01.6 · D03.8 · D01.1  | D01.4 · D01.1 · D01.6 · D03.7 · D01.5  |
+| 9   | D03.7 · D03.5 · D03.1 · D01.1 · D03.8  | D03.5 · D03.7 · D03.1 · D01.1 · D03.3  |
+| 10  | D03.7 · D03.1 · D03.8 · D01.4 · D03.2  | D03.7 · D03.1 · D03.3 · D03.4 · D03.5  |
 
 Hit@5 uses reference page IDs. A hit means at least one supporting page appears among the five passage sources. The manual review checks the actual excerpts. Complete coverage requires every evidence group, including both pages for Q4 and both explicit sources for Q5. Q6 and Q10 are excluded from both denominators. The answer review checks factual accuracy against the references below and verifies that the cited text supports each claim. Abstentions are scored separately.
 
-| Check | BM25 | Lead |
-|---|---:|---:|
-| Hit@5 | 8/8 (100%) | 8/8 (100%) |
-| Complete coverage | 7/8 (87.5%) | 8/8 (100%) |
-| Q5 both filenames present | Yes | Yes |
-| Cited all predefined evidence groups | 7/8 | 8/8 |
-| Correct and supported answers (manual) | 7/8 | 8/8 |
-| Correct abstentions | 2/2 | 2/2 |
+| Check                                  |        BM25 |       Lead |
+| -------------------------------------- | ----------: | ---------: |
+| Hit@5                                  |  8/8 (100%) | 8/8 (100%) |
+| Complete coverage                      | 7/8 (87.5%) | 8/8 (100%) |
+| Q5 both filenames present              |         Yes |        Yes |
+| Cited all predefined evidence groups   |         7/8 |        8/8 |
+| Correct and supported answers (manual) |         7/8 |        8/8 |
+| Correct abstentions                    |         2/2 |        2/2 |
 
 ## Answer review and error analysis
 
-| Question | BM25 citations | Lead citations | Manual review |
-|---|---|---|---|
-| Q1 | D03.7 | D03.7 | Both give dates and venue |
-| Q2 | D01.2 | D03.3 | Both give the age limit and affiliation criteria |
-| Q3 | D12.3 | D12.3 | Both state annual review |
-| Q4 | D07.1, D07.2 | D07.1, D07.2 | Both return the two reviewed articles |
-| Q5 | D03.7, D01.4 | D03.7, D01.1 | Only Lead explicitly confirms joint organization |
-| Q6 | Abstained | Abstained | No winning score reported |
-| Q7 | D07.2 | D07.2 | Both give the admissions procedure |
-| Q8 | D01.4 | D01.4 | All three amounts correct |
-| Q9 | D03.5 | D03.5 | Both give three sessions |
-| Q10 | Abstained | Abstained | No hotel identified |
+| Question | BM25 citations | Lead citations | Manual review                                    |
+| -------- | -------------- | -------------- | ------------------------------------------------ |
+| Q1       | D03.7          | D03.7          | Both give dates and venue                        |
+| Q2       | D01.2          | D03.3          | Both give the age limit and affiliation criteria |
+| Q3       | D12.3          | D12.3          | Both state annual review                         |
+| Q4       | D07.1, D07.2   | D07.1, D07.2   | Both return the two reviewed articles            |
+| Q5       | D03.7, D01.4   | D03.7, D01.1   | Only Lead explicitly confirms joint organization |
+| Q6       | Abstained      | Abstained      | No winning score reported                        |
+| Q7       | D07.2          | D07.2          | Both give the admissions procedure               |
+| Q8       | D01.4          | D01.4          | All three amounts correct                        |
+| Q9       | D03.5          | D03.5          | Both give three sessions                         |
+| Q10      | Abstained      | Abstained      | No hotel identified                              |
 
 **Q5 shows why file presence can mislead.** BM25 retrieved both documents, but its excerpt from the terms mentions a shared closing ceremony. That leaves the relationship only partly explained. Lead retrieved D01.1 at rank 3 and quoted the explicit statement that the Prize is organized in conjunction with the Forum.
 

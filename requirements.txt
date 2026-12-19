@@ -1,0 +1,5 @@
+# Only needed to rebuild CORPUS.md with extract.py.
+pypdf==6.21.4
+pypdfium2==5.13.0
+Pillow
+tesserocr==2.13.0

@@ -30,7 +30,7 @@ Word overlap can miss paraphrases or return a related sentence that leaves the q
 Keep the original PDF filenames and the supplied Persian model in `data/`. These commands use Python 3.12 on Windows.
 
 ```sh
-python -m pip install pypdf==6.21.4 pypdfium2==5.13.0 Pillow tesserocr==2.13.0
+python -m pip install -r requirements.txt
 python extract.py
 python evaluate.py
 ```
