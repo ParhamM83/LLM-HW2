@@ -1,12 +1,14 @@
 # Bilingual PDF QA · HW2
 
-**Both settings found relevant evidence for 8/8 answerable questions.** Only Lead retrieved the explicit joint-event statement in the Prize terms for Q5. I selected Lead for the final answers.
+**Both settings found relevant evidence for 8/8 answerable questions.** Only Lead retrieved the explicit joint-event statement in the Prize terms for Q5. Lead produced more answers with supporting citations.
 
 ## Corpus and method
 
 All 13 PDFs contributed pages. Of 93 physical pages, 17 had usable embedded text and 76 went through Persian Tesseract OCR. I indexed 53 OCR pages and all 17 native pages. The 23 excluded pages in D05 are even-numbered backs. Pages 2, 4, 6 and 8 contain footer material only. Even pages 10–46 are blank apart from scan marks. The [page collection](CORPUS.md) records each original passage, its extraction method and any exclusion reason. Pages with fewer than 30 characters after trimming leading and trailing whitespace went to OCR. The index also excludes passages with fewer than 20 letters after extraction.
 
-Each passage is one physical page so tables and numbered clauses stay together. Search uses Unicode normalization, Arabic/Persian letter folding, ASCII digit conversion, removal of diacritics and zero-width joiners, and stopword filtering. The reader matches topic-specific clauses on the five retrieved pages and abstains if a required clause is missing. For other queries it looks for a sentence containing all filtered query words. I checked the cited clauses against the rendered PDFs and transcribed articles 3 and 4 where OCR mixed margin text into the body.
+Each passage is one physical page so tables and numbered clauses stay together. Search uses Unicode normalization, Arabic/Persian letter folding, ASCII digit conversion, removal of diacritics and zero-width joiners, and stopword filtering. The reader considers one or two consecutive sentences within a paragraph on each retrieved page. It favors short excerpts that cover the question’s key terms early and come from a relevant page. It downweights terms repeated across the retrieved pages. The minimum weighted overlap is 30%, rising to 75% for requests using “exact”. Questions explicitly requesting both documents require excerpts from two files.
+
+For noisy OCR, an excerpt with at least 80% of its distinct words in a reviewed section can expand to that section and a related reviewed section on an adjacent retrieved page. The two reviewed transcriptions cover articles 3 and 4 of D07. Page ranking always uses the original extraction.
 
 **BM25** uses k1 = 1.5 and b = 0.75. **Lead** adds the sum of IDF weights for distinct query terms in the first 40 filtered tokens. Everything else stays fixed. Each ID below combines a document code with a one-based physical page, so D03.7 means page 7 of the concept note.
 
@@ -48,14 +50,34 @@ Hit@5 counts an answerable question when any supporting page appears. Complete c
 | Hit@5 | 8/8 (100%) | 8/8 (100%) |
 | Complete coverage | 7/8 (87.5%) | 8/8 (100%) |
 | Q5 both filenames present | Yes | Yes |
-| Correct answers among answerable questions | 7/8 | 8/8 |
-| Fully supported responses among answers given | 7/7 | 8/8 |
-| Correct abstentions on absent answers | 2/2 | 2/2 |
-| Unnecessary abstentions | Q5 | None |
+| Cited all predefined evidence groups | 7/8 | 8/8 |
+| Correct and supported answers (manual) | 7/8 | 8/8 |
+| Correct abstentions | 2/2 | 2/2 |
 
-## Verified reference evidence and final answers
+## Answer review and error analysis
 
-The concise answers below summarize the Lead extracts. Run `python evaluate.py` for the exact extracts and citations from both settings. Q7–Q10 are additional questions. Q7 requires Persian OCR and Q10 tests missing evidence.
+| Question | BM25 citations | Lead citations | Manual review |
+|---|---|---|---|
+| Q1 | D03.7 | D03.7 | Both give dates and venue |
+| Q2 | D01.2 | D03.3 | Both give the age limit and affiliation criteria |
+| Q3 | D12.3 | D12.3 | Both state annual review |
+| Q4 | D07.1, D07.2 | D07.1, D07.2 | Both return the two reviewed articles |
+| Q5 | D03.7, D01.4 | D03.7, D01.1 | Only Lead explicitly confirms joint organization |
+| Q6 | Abstained | Abstained | No winning score reported |
+| Q7 | D07.2 | D07.2 | Both give the admissions procedure |
+| Q8 | D01.4 | D01.4 | All three amounts correct |
+| Q9 | D03.5 | D03.5 | Both give three sessions |
+| Q10 | Abstained | Abstained | No hotel identified |
+
+**Q5 shows why file presence can mislead.** BM25 retrieved both documents, but its excerpt from the terms mentions a shared closing ceremony. That leaves the relationship only partly explained. Lead retrieved D01.1 at rank 3 and quoted the explicit statement that the Prize is organized in conjunction with the Forum.
+
+**Q2 shows a risk of weighting the opening.** The eligibility table on D01.2 starts well into the page. It fell from rank 2 with BM25 to outside Lead’s top five. Lead still answered correctly because D03.3 repeats the requirements.
+
+These are development results on the supplied questions. The scoring heuristics were adjusted using this set. An additional question asking who organizes the Prize returned a related excerpt that did not identify the organizer. Lexical matching can fail even when the answer is present.
+
+## Reference answers and citations
+
+The following answers were checked manually against the PDFs. They serve as the reference for judging the generated responses. Q7–Q10 are additional questions. Q7 requires Persian OCR and Q10 tests missing evidence.
 
 ### Q1 · When and where was the 11th BRICS Young Scientist Forum scheduled?
 
@@ -79,7 +101,7 @@ Candidates had to be **under 40 by 31 December 2026** and affiliated with a BRIC
 
 ### Q5 · How do the BRICS concept note and the prize terms describe the relationship between the Forum and the Prize? Cite both documents.
 
-The concept note includes the Prize in the Forum programme. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 7] The terms say the Prize is organized in conjunction with the Forum, sharing its dates and venue. [9th BRICS YIP_Terms and Conditions.pdf, p. 1]
+The concept note schedules both events together in Bengaluru on 2–6 November 2026. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 7] The terms say the Prize is organized in conjunction with the Forum, sharing its dates and venue. [9th BRICS YIP_Terms and Conditions.pdf, p. 1]
 
 ### Q6 · What exact score did the jury award to the first-place project in the 9th BRICS Young Innovators Prize?
 
@@ -100,10 +122,3 @@ The Forum was to comprise **three** parallel thematic sessions. [Concept Note-11
 ### Q10 · Which hotel was selected for delegate accommodation at the 11th BRICS Young Scientist Forum?
 
 **Insufficient evidence.** The concept note says accommodation details will be shared separately in an Administrative/Logistics Circular. No hotel is named in the archive. [Concept Note-11th BYSF and 9th BYIP.pdf, p. 7]
-
-## Error analysis
-
-1. **Document presence overstates Q5 coverage.** Baseline rank 5 was D01.4, which links final evaluation to the Forum but does not explicitly describe joint organization. The reader abstained. Lead raised D01.1 to rank 3 because its opening names the terms and both events.
-2. **The opening can hide a better match.** On Q2 the terms eligibility table (D01.2) dropped from rank 2 to outside the top five because it starts midway through the page. The duplicate Prize table on D03.3 rescued the answer. Without it, an opening-weighted search could return the Forum eligibility table instead.
-
-These are small, in-domain development results. The rules were written with the questions in view. These scores apply to the supplied Markdown snapshot.

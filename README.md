@@ -1,32 +1,29 @@
 # HW2 · Bilingual PDF question answering
 
-## Required packages
+## Setup
 
-**Search and evaluation** require only Python 3.10 or later and the included [page collection](CORPUS.md). Both run offline with the standard library. No API key is needed.
+Use Python 3.10 or later. Search and evaluation run offline with the standard library and the included [page collection](CORPUS.md). No installation step is needed if Python is already available.
 
-**Rebuilding the corpus** with `extract.py` requires four additional packages. The installation command is in the rebuild section below.
+## Ask a question
 
-| Package | Purpose |
-|---|---|
-| `pypdf` | Read embedded text from PDF pages |
-| `pypdfium2` | Render scanned pages as images |
-| `Pillow` | Pass the rendered images to the OCR engine |
-| `tesserocr` | Recognize Persian text using the included language model |
-
-## Run search and evaluation
-
-Run these commands from the project directory in a UTF-8 terminal.
+Run these commands from the project directory in a UTF-8 terminal. On Windows, use `py` if that is your Python launcher.
 
 ```sh
 python rag.py "When and where was the 11th BRICS Young Scientist Forum scheduled?"
-python rag.py --method BM25 "How many parallel thematic sessions will the 11th BRICS Young Scientist Forum comprise?"
-python rag.py "طبق آیین‌نامه ایجاد شعب دانشگاه‌های ایران در خارج از کشور، پذیرش دانشجو در شعبه چگونه انجام می‌شود؟"
+python rag.py --method BM25 "آیین‌نامه توزیع درآمد شهریه دانشجویان بین‌الملل هر چند وقت یکبار بازنگری می‌شود؟"
 python evaluate.py
 ```
 
-On Windows, use `py` if that is your Python launcher. Each query prints an answer with citations or an abstention, followed by five original pages. Lead is the default. BM25 disables the extra weight for matches near the start of a page.
+[rag.py](rag.py) prints a cited answer or an abstention, followed by the five original pages. Pass any question in quotes. The default Lead setting rewards matches in the first 40 filtered words of a page. Use `--method BM25` for the baseline.
 
-Evaluation prints both runs for ten questions, including page IDs, cited answers, Q5 source presence, coverage and abstention counts. It leaves files unchanged. See [REPORT.md](REPORT.md) for the page ID key, reference answers and manual checks. Page overlap alone cannot verify a claim.
+## How it works
+
+1. [corpus.py](corpus.py) reads page text, physical page numbers, filenames and reviewed OCR sections.
+2. [rag.py](rag.py) normalizes Persian and English text and ranks pages using BM25. Rare terms carry more weight. Repeated matches have diminishing returns, and page length affects the score.
+3. The reader scores one or two consecutive sentences within a paragraph. It favors coverage of the requested detail, early matches and concise excerpts. It can include related reviewed sections from adjacent retrieved pages. Asking for “both documents” requires two distinct files.
+4. [evaluate.py](evaluate.py) compares both settings on ten questions. Reference pages are used only for evaluation. See [REPORT.md](REPORT.md) for rankings and manual checks.
+
+Word overlap can miss paraphrases or return a related sentence that leaves the question unanswered. Inspect the printed pages when checking a new answer.
 
 ## Optional rebuild from the 13 original PDFs
 
@@ -40,4 +37,4 @@ python evaluate.py
 
 Extraction replaces the page section of CORPUS.md and preserves its two reviewed transcriptions. Keep a copy to reproduce the reported rankings exactly. The rebuild uses PDFium to render scans and Tesseract for Persian OCR. Rendering and OCR differences can change matches. The Python binding `tesserocr` reads each image in memory using [Persian Tesseract data](data/fas.traineddata) ([Apache 2.0 license](data/LICENSE-tessdata.txt)).
 
-The Markdown headings and fenced text are read by corpus.py. Keep their formatting intact. Document IDs follow sorted filenames. The skip decisions, corrections, evidence groups and topic-specific answer rules are tied to this collection. Review the cited pages when trying new questions.
+The Markdown headings and fenced text are read by corpus.py. Keep their formatting intact. Document IDs follow sorted filenames. The skip decisions, corrections and evaluation references belong to this collection.

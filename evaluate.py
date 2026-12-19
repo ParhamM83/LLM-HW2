@@ -1,6 +1,6 @@
 """Evaluate both settings on the same questions and evidence groups."""
 import sys
-from rag import pages, run
+from rag import pages, rank, answer
 
 # Each inner set contains interchangeable pages for one required fact.
 CASES = [
@@ -31,13 +31,13 @@ def evaluate(method):
     hits = complete = covered = answerable = absent = correct_refusals = 0
     print(f"\n{method}")
     for number, (question, groups) in enumerate(CASES, 1):
-        result = run(question, method)
-        ids = [page["id"] for page in result["passages"]]
-        sources = set(result["sources"])
+        ids = rank(question, method)
+        print(f"Q{number}", *ids)
+        cited, reply = answer(question, ids)
+        print(reply)
+        sources = set(cited)
         if len(set(ids)) != 5 or not sources.issubset(ids):
             raise ValueError(f"Invalid passages or citations for Q{number}")
-        print(f"Q{number}", *ids)
-        print(result["answer"])
         if groups:
             answerable += 1
             if any(not group.issubset(pages) for group in groups):
@@ -47,7 +47,7 @@ def evaluate(method):
             covered += all(group.intersection(sources) for group in groups)
         else:
             absent += 1
-            correct_refusals += not sources
+            correct_refusals += cited == []
         if number == 5:
             print("Both documents retrieved", {"D01", "D03"} <= {k.split(".")[0] for k in ids})
     print(f"Hit@5 {hits}/{answerable} ({hits / answerable:.1%})")
